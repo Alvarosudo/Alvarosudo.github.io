@@ -44,7 +44,7 @@ class HeroSection extends StatelessWidget {
           ),
           const SizedBox(height: 32),
           // Name
-          Text('Álvaro\nQuiles Ruiz',
+          Text('Álvaro Antonio\nQuiles Ruiz',
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.headlineLarge!.copyWith(fontSize: isMobile ? 36 : 48)),
           const SizedBox(height: 12),

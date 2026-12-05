@@ -1,11 +1,11 @@
 {
-    "name": "Alvaro Quiles — DevSecOps",
-    "short_name": "AlvaroQuiles",
+    "name": "Álvaro Antonio Quiles Ruiz — DevSecOps",
+    "short_name": "Álvaro Quiles",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#08080D",
     "theme_color": "#00D4AA",
-    "description": "Álvaro Quiles Ruiz — DevSecOps Engineer. Kubernetes, CI/CD, Cloud Architecture.",
+    "description": "Álvaro Antonio Quiles Ruiz — DevSecOps Engineer. Kubernetes, CI/CD, Cloud Architecture.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

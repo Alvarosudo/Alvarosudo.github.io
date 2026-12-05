@@ -78,7 +78,7 @@ class _AboutBio extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "I'm Álvaro Quiles Ruiz, a DevSecOps Engineer based in Bern, Switzerland. "
+          "I'm Álvaro Antonio Quiles Ruiz, a DevSecOps Engineer based in Bern, Switzerland. "
           "I specialize in building secure, scalable cloud infrastructure — from Kubernetes clusters "
           "to automated CI/CD pipelines.\n\n"
           "My work spans container orchestration, infrastructure as code, security automation, "

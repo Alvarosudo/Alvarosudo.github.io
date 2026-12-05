@@ -103,7 +103,7 @@ class FooterSection extends StatelessWidget {
             TextSpan(
               children: [
                 TextSpan(text: '© 2026 ', style: GoogleFonts.jetBrainsMono(color: bodyTextColor, fontSize: 10)),
-                TextSpan(text: 'Álvaro Quiles Ruiz', style: GoogleFonts.jetBrainsMono(color: accentColor, fontSize: 10)),
+                TextSpan(text: 'Álvaro Antonio Quiles Ruiz', style: GoogleFonts.jetBrainsMono(color: accentColor, fontSize: 10)),
                 TextSpan(text: '. All rights reserved.', style: GoogleFonts.jetBrainsMono(color: bodyTextColor, fontSize: 10)),
               ],
             ),
