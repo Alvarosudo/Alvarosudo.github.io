@@ -60,16 +60,7 @@
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
-  <!-- This script installs service_worker.js to provide PWA functionality to
-       application. For more information, see:
-       https://developers.google.com/web/fundamentals/primers/service-workers -->
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', function () {
-        navigator.serviceWorker.register('flutter_service_worker.js?v=829033181') /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */;
-      });
-    }
-  </script>
-  <script src="main.dart.js" type="application/javascript"></script>
+  <!-- Bump the bundle URL when releasing a new version to refresh cached pages. -->
+  <script src="main.dart.js?v=robotics-contact" type="application/javascript"></script>
 </body>
 </html>
