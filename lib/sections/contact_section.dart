@@ -7,6 +7,8 @@ import '../widgets/shared.dart';
 class ContactSection extends StatelessWidget {
   const ContactSection({super.key});
 
+  static const _email = 'alvaroquilesruiz4@gmail.com';
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -21,7 +23,7 @@ class ContactSection extends StatelessWidget {
           const SizedBox(height: 48),
           // Email
           InkWell(
-            onTap: () => launchUrl(Uri.parse('mailto:alvaro.quiles00@gmail.com')),
+            onTap: () => launchUrl(Uri(scheme: 'mailto', path: _email)),
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 20),
               decoration: BoxDecoration(
@@ -29,7 +31,7 @@ class ContactSection extends StatelessWidget {
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(color: accentColor.withValues(alpha: 0.2)),
               ),
-              child: Text('alvaro.quiles00@gmail.com',
+              child: Text(_email,
                 style: GoogleFonts.jetBrainsMono(color: accentColor, fontSize: 16)),
             ),
           ),
