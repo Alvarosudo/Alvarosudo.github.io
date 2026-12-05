@@ -7,9 +7,6 @@ import 'sections/hero_section.dart';
 import 'sections/about_section.dart';
 import 'sections/projects_section.dart';
 import 'sections/skills_section.dart';
-import 'sections/experience_section.dart';
-import 'sections/certifications_section.dart';
-import 'sections/writing_section.dart';
 import 'sections/contact_section.dart';
 
 void main() {
@@ -24,7 +21,7 @@ class PortfolioApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Álvaro Antonio Quiles Ruiz — DevSecOps',
+      title: 'Álvaro Antonio Quiles Ruiz — Robotics Engineer',
       theme: AppTheme.darkTheme,
       home: const SplashScreen(),
     );
@@ -92,9 +89,12 @@ class MainScroll extends StatefulWidget {
 
 class _MainScrollState extends State<MainScroll> {
   final _projectsKey = GlobalKey();
+  final _aboutKey = GlobalKey();
+  final _skillsKey = GlobalKey();
+  final _contactKey = GlobalKey();
 
-  void _showProjects() {
-    final section = _projectsKey.currentContext;
+  void _showSection(GlobalKey key) {
+    final section = key.currentContext;
     if (section != null) {
       Scrollable.ensureVisible(
         section,
@@ -113,14 +113,14 @@ class _MainScrollState extends State<MainScroll> {
             child: Column(
               children: [
                 const SizedBox(height: 64),
-                HeroSection(onTapProjects: _showProjects),
+                HeroSection(
+                  onTapProjects: () => _showSection(_projectsKey),
+                  onTapContact: () => _showSection(_contactKey),
+                ),
                 ProjectsSection(key: _projectsKey),
-                const AboutSection(),
-                const SkillsSection(),
-                const ExperienceSection(),
-                const WritingSection(),
-                const CertificationsSection(),
-                const ContactSection(),
+                AboutSection(key: _aboutKey),
+                SkillsSection(key: _skillsKey),
+                ContactSection(key: _contactKey),
                 const FooterSection(),
               ],
             ),
@@ -129,7 +129,12 @@ class _MainScrollState extends State<MainScroll> {
             top: 0,
             left: 0,
             right: 0,
-            child: NavBar(onTapProjects: _showProjects),
+            child: NavBar(
+              onTapProjects: () => _showSection(_projectsKey),
+              onTapAbout: () => _showSection(_aboutKey),
+              onTapSkills: () => _showSection(_skillsKey),
+              onTapContact: () => _showSection(_contactKey),
+            ),
           ),
         ],
       ),

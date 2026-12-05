@@ -7,7 +7,13 @@ import '../config/theme.dart';
 class HeroSection extends StatelessWidget {
   final VoidCallback onTapProjects;
 
-  const HeroSection({super.key, required this.onTapProjects});
+  final VoidCallback onTapContact;
+
+  const HeroSection({
+    super.key,
+    required this.onTapProjects,
+    required this.onTapContact,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -55,7 +61,7 @@ class HeroSection extends StatelessWidget {
           const SizedBox(height: 20),
           // Tagline
           Text(
-            'Robotics projects in autonomous navigation,\nrobot control and computer vision.',
+            'Robotics Engineer\nAutonomous navigation, robot control and computer vision.',
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodyLarge,
           ),
@@ -67,7 +73,7 @@ class HeroSection extends StatelessWidget {
             alignment: WrapAlignment.center,
             children: [
               _PrimaryButton(label: 'View Projects', onTap: onTapProjects),
-              _SecondaryButton(label: 'Get in Touch', onTap: () {}),
+              _SecondaryButton(label: 'Get in Touch', onTap: onTapContact),
             ],
           ),
           const SizedBox(height: 24),

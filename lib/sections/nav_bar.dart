@@ -3,21 +3,17 @@ import 'package:google_fonts/google_fonts.dart';
 import '../config/constants.dart';
 
 class NavBar extends StatelessWidget {
-  final VoidCallback? onTapAbout;
-  final VoidCallback? onTapProjects;
-  final VoidCallback? onTapSkills;
-  final VoidCallback? onTapExperience;
-  final VoidCallback? onTapCerts;
-  final VoidCallback? onTapContact;
+  final VoidCallback onTapAbout;
+  final VoidCallback onTapProjects;
+  final VoidCallback onTapSkills;
+  final VoidCallback onTapContact;
 
   const NavBar({
     super.key,
-    this.onTapAbout,
-    this.onTapProjects,
-    this.onTapSkills,
-    this.onTapExperience,
-    this.onTapCerts,
-    this.onTapContact,
+    required this.onTapAbout,
+    required this.onTapProjects,
+    required this.onTapSkills,
+    required this.onTapContact,
   });
 
   @override
@@ -44,8 +40,6 @@ class NavBar extends StatelessWidget {
             _NavLink(label: 'About', onTap: onTapAbout),
             _NavLink(label: 'Projects', onTap: onTapProjects),
             _NavLink(label: 'Skills', onTap: onTapSkills),
-            _NavLink(label: 'Experience', onTap: onTapExperience),
-            _NavLink(label: 'Certifications', onTap: onTapCerts),
             _NavLink(label: 'Contact', onTap: onTapContact),
           ] else
             _NavLink(label: 'Projects', onTap: onTapProjects),
@@ -57,8 +51,8 @@ class NavBar extends StatelessWidget {
 
 class _NavLink extends StatelessWidget {
   final String label;
-  final VoidCallback? onTap;
-  const _NavLink({required this.label, this.onTap});
+  final VoidCallback onTap;
+  const _NavLink({required this.label, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
