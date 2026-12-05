@@ -5,7 +5,9 @@ import '../config/constants.dart';
 import '../config/theme.dart';
 
 class HeroSection extends StatelessWidget {
-  const HeroSection({super.key});
+  final VoidCallback onTapProjects;
+
+  const HeroSection({super.key, required this.onTapProjects});
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +55,7 @@ class HeroSection extends StatelessWidget {
           const SizedBox(height: 20),
           // Tagline
           Text(
-            'DevSecOps Engineer building secure, scalable infrastructure —\nfrom Kubernetes clusters to CI/CD pipelines. Turning complexity into reliability.',
+            'Robotics projects in autonomous navigation,\nrobot control and computer vision.',
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodyLarge,
           ),
@@ -64,7 +66,7 @@ class HeroSection extends StatelessWidget {
             runSpacing: 12,
             alignment: WrapAlignment.center,
             children: [
-              _PrimaryButton(label: 'View Projects', onTap: () {}),
+              _PrimaryButton(label: 'View Projects', onTap: onTapProjects),
               _SecondaryButton(label: 'Get in Touch', onTap: () {}),
             ],
           ),

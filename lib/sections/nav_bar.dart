@@ -48,10 +48,7 @@ class NavBar extends StatelessWidget {
             _NavLink(label: 'Certifications', onTap: onTapCerts),
             _NavLink(label: 'Contact', onTap: onTapContact),
           ] else
-            IconButton(
-              icon: const Icon(Icons.menu, color: accentColor),
-              onPressed: () {},
-            ),
+            _NavLink(label: 'Projects', onTap: onTapProjects),
         ],
       ),
     );

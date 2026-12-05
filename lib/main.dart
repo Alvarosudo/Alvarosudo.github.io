@@ -83,31 +83,54 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 }
 
-class MainScroll extends StatelessWidget {
+class MainScroll extends StatefulWidget {
   const MainScroll({super.key});
 
   @override
+  State<MainScroll> createState() => _MainScrollState();
+}
+
+class _MainScrollState extends State<MainScroll> {
+  final _projectsKey = GlobalKey();
+
+  void _showProjects() {
+    final section = _projectsKey.currentContext;
+    if (section != null) {
+      Scrollable.ensureVisible(
+        section,
+        duration: const Duration(milliseconds: 350),
+        curve: Curves.easeInOut,
+      );
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return const Scaffold(
+    return Scaffold(
       body: Stack(
         children: [
           SingleChildScrollView(
             child: Column(
               children: [
-                SizedBox(height: 64),
-                HeroSection(),
-                AboutSection(),
-                ProjectsSection(),
-                SkillsSection(),
-                ExperienceSection(),
-                WritingSection(),
-                CertificationsSection(),
-                ContactSection(),
-                FooterSection(),
+                const SizedBox(height: 64),
+                HeroSection(onTapProjects: _showProjects),
+                ProjectsSection(key: _projectsKey),
+                const AboutSection(),
+                const SkillsSection(),
+                const ExperienceSection(),
+                const WritingSection(),
+                const CertificationsSection(),
+                const ContactSection(),
+                const FooterSection(),
               ],
             ),
           ),
-          Positioned(top: 0, left: 0, right: 0, child: NavBar()),
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            child: NavBar(onTapProjects: _showProjects),
+          ),
         ],
       ),
     );
